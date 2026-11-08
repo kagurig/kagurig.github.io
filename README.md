@@ -1,9 +1,9 @@
-# kagurig-lp
+# kagurig.github.io
 
 [Kagu Rig](https://github.com/kyogokk/Kagu-Rig)（部屋コーディネートの3Dシミュレーション・購買アプリ）の公式LP。
 ブランド紹介・サービス概要・創業ストーリー・ヒアリング募集を1ページに載せる静的サイト。
 
-**公開URL**: https://kyogokk.github.io/kagurig-lp/ （GitHub Pages / main ブランチ直配信）
+**公開URL**: https://kagurig.github.io/ （GitHub Pages / main ブランチ直配信。2026-11-08 に `kyogokk/kagurig-lp` から移転。旧URLは転送される）
 
 フレームワーク・ビルドなしの素のHTML/CSS/JS。`main` に push すると数分で本番に反映される。
 
