@@ -11,6 +11,18 @@
 //
 window.NEWS_ITEMS = [
   {
+    date: '2026-11-19T17:00',
+    title: 'M-BIP 2026 でアイオーデータ賞とPFU賞を受賞しました',
+    image: 'assets/img/news-mbip-2026.jpg',
+    url: 'news/2026-11-19-m-bip-2026.html'
+  },
+  {
+    date: '2026-08-26T17:00',
+    title: 'OKB SCLAMB アクセラレーションプログラムに採択されました',
+    image: 'assets/img/hero-6.jpg',
+    url: 'news/2026-08-26-okb-sclamb.html'
+  },
+  {
     date: '2026-07-19T22:00',
     title: '公式サイトを公開しました',
     image: 'assets/img/hero-2.jpg',
@@ -18,7 +30,7 @@ window.NEWS_ITEMS = [
   },
   {
     date: '2026-05-30T17:00',
-    title: 'Tongariビジネスプランコンテスト 準決勝に登壇しました',
+    title: 'Tongali ビジネスプランコンテスト 準決勝に登壇しました',
     image: 'assets/img/logo.png',
     url: 'news/2026-05-30-tongari-semifinal.html'
   }

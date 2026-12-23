@@ -1,7 +1,7 @@
 # kagurig.github.io
 
-[Kagu Rig](https://github.com/kyogokk/Kagu-Rig)（部屋コーディネートの3Dシミュレーション・購買アプリ）の公式LP。
-ブランド紹介・サービス概要・創業ストーリー・ヒアリング募集を1ページに載せる静的サイト。
+Kagu Rig（Desksetup のための EC 兼 SNS プラットフォーム）のコーポレートサイト。
+サービス概要・いまの取り組み・創業ストーリー・お知らせを載せる静的サイト。
 
 **公開URL**: https://kagurig.github.io/ （GitHub Pages / main ブランチ直配信。2026-11-08 に `kyogokk/kagurig-lp` から移転。旧URLは転送される）
 
@@ -11,13 +11,13 @@
 
 | パス | 役割 |
 |---|---|
-| [index.html](./index.html) | トップページ（イントロ → ヒーロー → Philosophy → Service → Feature → For You → Story導線 → FAQ → News → Contact → About） |
+| [index.html](./index.html) | トップページ（イントロ → ヒーロー → Philosophy → Desksetup → Service → Now → For You → Story導線 → FAQ → Contact → News → About） |
 | [story.html](./story.html) | 創業ストーリー |
 | [news/](./news/) | お知らせの詳細記事（1記事=1HTML） |
 | [css/style.css](./css/style.css) | 全スタイル。セクション単位のコメント見出しで区切り |
 | [js/main.js](./js/main.js) | イントロ演出・ヒーロースライドショー・スクロール出現・News描画 |
 | [js/news-data.js](./js/news-data.js) | お知らせデータ（配列）。**ニュース追加はここだけ編集** |
-| [assets/img/](./assets/img/) | 画像。`hero-*`=スライドショー / `service-*`=Serviceの3ステップ / `feature-1`=小物モデル化 / `logo` |
+| [assets/img/](./assets/img/) | 画像。`hero-*`=スライドショー / `service-*`・`desk-items`=Serviceの3ステップ / `feature-1`=Desksetupの節 / `news-*`=お知らせ / `ogp`=SNSで共有したときの画像 / `logo` |
 | [scripts/form-setup.gs](./scripts/form-setup.gs) | 登録フォーム（Googleフォーム）を再生成するGoogle Apps Script |
 
 ## ローカル確認
@@ -48,14 +48,20 @@ python3 -m http.server 8000   # → http://localhost:8000/
 sips -Z 1920 -s format jpeg -s formatOptions 82 元画像 --out assets/img/xxx.jpg
 ```
 
+`sips` は撮影情報（位置情報を含む）を残すので、スマホで撮った写真は必ず外してから置く:
+
+```bash
+python3 -c "import sys;from PIL import Image;[Image.open(f).convert('RGB').save(f,quality=85) for f in sys.argv[1:]]" assets/img/xxx.jpg
+```
+
 ヒーロー写真の権利: Unsplash/Pexels素材と自社撮影のみ使用。SNS等から保存した第三者の写真は使わない。
 
 ### 登録フォーム
 
-Contactセクションのボタンは Googleフォーム（kagurig.info@gmail.com のアカウントで管理）に接続。
+Contactセクションの「登録フォーム」は Googleフォーム（kagurig.info@gmail.com のアカウントで管理）に接続。
 質問構成を作り直す場合は [scripts/form-setup.gs](./scripts/form-setup.gs) を
 [Google Apps Script](https://script.google.com/) に貼って実行し、出力された公開URLを
-`index.html` の `contact__btn` に差し替える。編集URL・回答スプレッドシートは非公開管理。
+`index.html` の Contact にあるリンクに差し替える。編集URL・回答スプレッドシートは非公開管理。
 
 ## デザインの約束事
 
