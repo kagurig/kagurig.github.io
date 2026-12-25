@@ -1,0 +1,9 @@
+# https://about.kagurig.com の設定。DNS の行と証明書は、上げたときに自動で作られる
+name = "kagurig-corporate"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "about.kagurig.com", custom_domain = true }]
+
+[assets]
+directory = "./out"

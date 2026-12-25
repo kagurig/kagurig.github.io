@@ -7,6 +7,12 @@ Kagu Rig（Desksetup のための EC 兼 SNS プラットフォーム）のコ�
 
 フレームワーク・ビルドなしの素のHTML/CSS/JS。`main` に push すると数分で本番に反映される。
 
+**もう一つの公開先**: https://about.kagurig.com/ （Cloudflare Workers の `kagurig-corporate`。中身は同じで、検索には出さない設定）。こちらは push では変わらないので、ページを直したら次も実行する。
+
+```bash
+node scripts/build-domain.mjs && npx wrangler deploy
+```
+
 ## 構成
 
 | パス | 役割 |
@@ -18,6 +24,7 @@ Kagu Rig（Desksetup のための EC 兼 SNS プラットフォーム）のコ�
 | [js/main.js](./js/main.js) | イントロ演出・ヒーロースライドショー・スクロール出現・News描画 |
 | [js/news-data.js](./js/news-data.js) | お知らせデータ（配列）。**ニュース追加はここだけ編集** |
 | [assets/img/](./assets/img/) | 画像。`hero-*`=スライドショー / `service-*`・`desk-items`=Serviceの3ステップ / `feature-1`=Desksetupの節 / `news-*`=お知らせ / `ogp`=SNSで共有したときの画像 / `logo` |
+| [scripts/build-domain.mjs](./scripts/build-domain.mjs) | about.kagurig.com に上げる分を `out/` に書き出す（設定は [wrangler.toml](./wrangler.toml)） |
 | [scripts/form-setup.gs](./scripts/form-setup.gs) | 登録フォーム（Googleフォーム）を再生成するGoogle Apps Script |
 
 ## ローカル確認
