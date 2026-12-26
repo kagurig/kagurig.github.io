@@ -3,11 +3,13 @@
 Kagu Rig（Desksetup のための EC 兼 SNS プラットフォーム）のコーポレートサイト。
 サービス概要・いまの取り組み・創業ストーリー・お知らせを載せる静的サイト。
 
-**公開URL**: https://kagurig.github.io/ （GitHub Pages / main ブランチ直配信。2026-11-08 に `kyogokk/kagurig-lp` から移転。旧URLは転送される）
+**公開URL**: https://about.kagurig.com/ （Cloudflare Workers の `kagurig-corporate`。2026-12-27 から検索に出す。サイト本体は https://kagurig.com ）
 
-フレームワーク・ビルドなしの素のHTML/CSS/JS。`main` に push すると数分で本番に反映される。
+**同じ中身の控え**: https://kagurig.github.io/ （名刺などのQRの行き先。検索では about.kagurig.com にまとめる。GitHub Pages / main ブランチ直配信。2026-11-08 に `kyogokk/kagurig-lp` から移転。旧URLは転送される）
 
-**もう一つの公開先**: https://about.kagurig.com/ （Cloudflare Workers の `kagurig-corporate`。中身は同じで、検索には出さない設定）。こちらは push では変わらないので、ページを直したら次も実行する。
+フレームワーク・ビルドなしの素のHTML/CSS/JS。`main` に push すると、数分で kagurig.github.io に反映される。
+
+about.kagurig.com は push では変わらないので、ページを直したら次も実行する。
 
 ```bash
 node scripts/build-domain.mjs && npx wrangler deploy
@@ -40,7 +42,7 @@ python3 -m http.server 8000   # → http://localhost:8000/
 ### お知らせを追加する
 
 1. `js/news-data.js` の配列の**先頭**に1件追記（新しい順に並べる）
-2. 詳細ページは既存記事（`news/*.html`）をコピーして本文を書き換える
+2. 詳細ページは既存記事（`news/*.html`）をコピーして、本文と `canonical` のURLを書き換える
 3. push
 
 日時表示は自動（24時間以内=N時間前 / 1週間以内=N日前 / それ以降=yyyy/mm/dd）。
