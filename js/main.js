@@ -43,15 +43,15 @@
     intro.classList.add('is-leaving');
     document.body.classList.add('is-ready');
     startSlideshow();
-    setTimeout(() => intro.classList.add('is-done'), 1000);
+    setTimeout(() => intro.classList.add('is-done'), 500);
   };
 
   const viewH = () => document.documentElement.clientHeight || window.innerHeight;
   const hero = document.querySelector('.hero');
 
   if (hasHero) {
-    // ロゴのアニメーション（0.3s delay + 2.2s）を見せてから退場
-    setTimeout(finishIntro, 3000);
+    // ロゴのアニメーション（0.15s delay + 1.1s）を見せてから退場
+    setTimeout(finishIntro, 1500);
     intro.addEventListener('click', finishIntro); // クリックでスキップ
 
     // --- ヘッダー：ヒーローを抜けたら白背景に ---
